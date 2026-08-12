@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["pallets/wbtc-lending"]
+
+[workspace.dependencies]
+codec = { package = "parity-scale-codec", version = "3.6", default-features = false, features = ["derive", "max-encoded-len"] }
+scale-info = { version = "2.11", default-features = false, features = ["derive"] }
+
+# IMPORTANT: re-pin this to the same polkadot-sdk release your testnet runtime
+# uses (the one your Hyperbridge/pallet-ismp integration is built against).
+# The umbrella crate keeps all frame/sp/pallet crates version-coherent.
+polkadot-sdk = { version = "0.12", default-features = false }
